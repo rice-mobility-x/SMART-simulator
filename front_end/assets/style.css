@@ -1,0 +1,1339 @@
+/* Complete Dashboard Enhanced Styles */
+
+/* ============================================
+   Layout Structure
+   ============================================ */
+
+.app-container {
+    display: flex;
+    /* 原先是 height: 100vh; 这会在移动端裁切 */
+    height: 100dvh; /* 动态视口高，解决地址栏伸缩问题 */
+    min-height: 100vh; /* 兜底 */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.sidebar {
+    width: 320px; /* Increased from default */
+    background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    padding: 24px 20px;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #f8fafc !important;
+    text-align: center;
+    border-bottom: 1px solid #475569;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* 头部固定，内容区滚动 */
+}
+
+.header {
+    background: white;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header-title {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    text-align: center;
+}
+
+.content {
+    flex: 1;
+    display: grid; /* 改为grid */
+    grid-template-columns: 1fr 1fr; /* 添加：左右各50% */
+    padding: 20px;
+    gap: 20px;
+    overflow: hidden; /* 改为hidden，让子元素处理滚动 */
+    min-height: 0; /* 保持 */
+    box-sizing: border-box; /* 添加 */
+}
+
+.left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0; /* 关键 */
+    height: 100%; /* 添加 */
+}
+
+.right-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0; /* 关键 */
+    height: 100%; /* 添加 */
+    padding: 0; /* 移除padding，或使用box-sizing */
+    box-sizing: border-box; /* 添加 */
+}
+
+/* ============================================
+   Navigation Sidebar
+   ============================================ */
+
+.run-tabs-container {
+    flex: 1;
+    padding: 16px 0;
+    overflow-y: auto;
+}
+
+.no-runs-hint {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px !important;
+    color: #94a3b8 !important;
+    font-style: italic;
+}
+
+.run-tab {
+    padding: 16px 20px;
+    margin: 4px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.run-tab:hover {
+    background: rgba(59, 130, 246, 0.2);
+    transform: translateX(4px);
+}
+
+.run-tab.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.run-tab-label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: inherit;
+    display: block;
+}
+
+.run-tab-close {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 14px !important;
+    transition: all 0.3s ease;
+}
+
+.run-tab-close:hover {
+    background: rgba(239, 68, 68, 0.8);
+}
+
+/* ============================================
+   Cards and Panels
+   ============================================ */
+
+.card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    min-height: 0;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.section-title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    padding: 20px 24px 16px 24px;
+    margin: 0 !important;
+    border-bottom: 1px solid #e2e8f0;
+    background: rgba(240, 246, 252, 0.5);
+}
+
+/* ============================================
+   Map Panel
+   ============================================ */
+
+.map-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    height: auto; /* 让容器根据内容调整 */
+}
+
+#map {
+    flex: 1; /* 占满父容器剩余空间 */
+    height: 100%;
+    width: 100%;
+    min-height: 90vh; /* 最小高度保证 */
+}
+
+#map-leaflet {
+    height: 100% !important;
+    width: 100% !important;
+    min-height: 90vh !important;
+    display: block !important;
+}
+
+/* 确保Leaflet容器正确继承高度 */
+.leaflet-container {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+
+.map-controls {
+    padding: 16px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: rgba(248, 250, 252, 0.8);
+    width: 100%; /* 新增：确保全宽 */
+    /*box-sizing: border-box; !* 新增：防止padding溢出 *!*/
+    /*position: sticky; !* 新增：固定在地图底部 *!*/
+    bottom: 0; /* 新增：贴底 */
+    /*z-index: 10; !* 新增：防止被其他元素覆盖 *!*/
+}
+
+.map-controls label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.car-select {
+    margin-top: 1px;
+    width: 100%; /* 新增：选择框全宽 */
+}
+
+/* ============================================
+   Polygon Panel
+   ============================================ */
+
+.polygon-panel {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.polygon-tools {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    background: rgba(248, 250, 252, 0.8);
+}
+
+.secondary-btn {
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #475569 !important;
+    background: white !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.secondary-btn:hover {
+    background: #f3f4f6 !important;
+    border-color: #9ca3af !important;
+}
+
+.danger-btn {
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: white !important;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.danger-btn:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.poly-select {
+    flex: 1;
+    min-width: 180px;
+}
+
+.poly-attr-form {
+    padding: 20px;
+}
+
+.poly-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.attr-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.attr-row label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+}
+
+.attr-row input,
+.attr-row textarea {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px !important;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.attr-row input:focus,
+.attr-row textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.poly-status-line {
+    font-size: 12px !important;
+    color: #64748b !important;
+    font-style: italic;
+}
+
+.empty-hint {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px !important;
+    color: #64748b !important;
+    font-style: italic;
+}
+
+.error-text {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px !important;
+    color: #ef4444 !important;
+    font-weight: 500 !important;
+}
+
+/* ============================================
+   Enhanced Parameter Card Styles
+   ============================================ */
+
+.param-card-enhanced {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 24px !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.section-title-enhanced {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-bottom: 24px !important;
+    text-align: center;
+    position: relative;
+}
+
+.section-title-enhanced::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    border-radius: 2px;
+}
+
+.form-section-enhanced {
+    margin-bottom: 20px !important;
+    background: rgba(240, 246, 252, 0.9);
+    border-radius: 12px;
+    padding: 16px !important;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.form-section-enhanced:hover {
+    box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-section-title-enhanced {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-grid-enhanced {
+    display: grid;
+    gap: 16px;
+}
+
+.form-grid-enhanced.two-col {
+    grid-template-columns: 1fr 1fr;
+}
+
+.form-row-enhanced {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label-enhanced {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    margin-bottom: 6px !important;
+    display: block;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-input-enhanced {
+    padding: 10px 14px !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    background: white !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+.form-input-enhanced:focus {
+    outline: none !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+    transform: translateY(-1px);
+}
+
+.form-input-enhanced:hover {
+    border-color: #cbd5e1 !important;
+}
+
+.form-helper-text {
+    font-size: 11px !important;
+    color: #64748b !important;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Radio and Checkbox styling */
+.radio-group-enhanced,
+.checkbox-group-enhanced {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.radio-items-enhanced,
+.checkbox-items-enhanced {
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap;
+}
+
+.radio-items-enhanced .radio-option-enhanced,
+.checkbox-items-enhanced .checkbox-option-enhanced {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 8px 14px !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    background: white !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    color: #475569 !important;
+    margin: 0 !important;
+}
+
+.radio-items-enhanced .radio-option-enhanced:hover,
+.checkbox-items-enhanced .checkbox-option-enhanced:hover {
+    border-color: #3b82f6 !important;
+    background: rgba(59, 130, 246, 0.05) !important;
+}
+
+.radio-items-enhanced input[type="radio"],
+.checkbox-items-enhanced input[type="checkbox"] {
+    width: 14px !important;
+    height: 14px !important;
+    accent-color: #3b82f6 !important;
+    margin: 0 !important;
+}
+
+.radio-items-enhanced .radio-option-enhanced:has(input:checked),
+.checkbox-items-enhanced .checkbox-option-enhanced:has(input:checked) {
+    border-color: #3b82f6 !important;
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #1e40af !important;
+}
+
+.form-actions-enhanced {
+    margin-top: 20px !important;
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.primary-btn-enhanced {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+    color: white !important;
+    border: none !important;
+    padding: 14px 40px !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.4) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-btn-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.primary-btn-enhanced:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px 0 rgba(59, 130, 246, 0.5) !important;
+}
+
+.primary-btn-enhanced:hover::before {
+    left: 100%;
+}
+
+.primary-btn-enhanced:active {
+    transform: translateY(0) !important;
+}
+
+/* ============================================
+   Results Cards
+   ============================================ */
+
+#results-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-height: 0;
+    padding: 16px; /* 在这里添加padding而不是父元素 */
+}
+
+.results-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.incidents-card .section-title {
+    background: rgba(240, 246, 252, 0.5);
+    color: #334155 !important;
+}
+
+.incidents-grid {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+}
+
+.incident-box {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.incident-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.incident-box.critical {
+    border-color: #ef4444;
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+}
+
+.incident-box.major {
+    border-color: #f97316;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+}
+
+.incident-box.minor {
+    border-color: #eab308;
+    background: linear-gradient(135deg, #fefce8 0%, #ffffff 100%);
+}
+
+.incident-box.warning {
+    border-color: #06b6d4;
+    background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+}
+
+.incident-number {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    margin-top: 8px;
+}
+
+.incident-box.critical .incident-number {
+    color: #dc2626 !important;
+}
+
+.incident-box.major .incident-number {
+    color: #ea580c !important;
+}
+
+.incident-box.minor .incident-number {
+    color: #ca8a04 !important;
+}
+
+.incident-box.warning .incident-number {
+    color: #0891b2 !important;
+}
+
+.incident-box div:first-child {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mini-graph {
+    height: 250px !important;
+}
+
+/* ============================================
+   Vehicle Info Card
+   ============================================ */
+
+.vehicle-info-card .vehicle-info-body {
+    padding: 16px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.vehicle-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px !important;
+}
+
+.vehicle-info-table th {
+    background: #f8fafc;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    padding: 8px 6px;
+    text-align: left;
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 11px !important;
+}
+
+.vehicle-info-table td {
+    padding: 6px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #64748b !important;
+    font-size: 11px !important;
+}
+
+.vehicle-info-table tr:hover {
+    background: #f8fafc;
+}
+
+.vehicle-info-empty {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px !important;
+    color: #64748b !important;
+    font-style: italic;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .left-col {
+        width: 60%;
+    }
+
+    .right-panels {
+        width: 40%;
+    }
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        width: 280px;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .left-col,
+    .right-panels {
+        width: 100%;
+    }
+
+    .form-grid-enhanced.two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 260px;
+    }
+
+    .param-card-enhanced {
+        padding: 16px !important;
+    }
+
+    .section-title-enhanced {
+        font-size: 20px !important;
+    }
+
+    .incidents-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+
+    .radio-items-enhanced,
+    .checkbox-items-enhanced {
+        flex-direction: column;
+    }
+
+    .radio-items-enhanced .radio-option-enhanced,
+    .checkbox-items-enhanced .checkbox-option-enhanced {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 240px;
+    }
+
+    .primary-btn-enhanced {
+        width: 100%;
+        padding: 12px 24px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* ============================================
+   Focus and Accessibility
+   ============================================ */
+
+.form-input-enhanced:focus-visible,
+.radio-items-enhanced input[type="radio"]:focus-visible,
+.checkbox-items-enhanced input[type="checkbox"]:focus-visible,
+.secondary-btn:focus-visible,
+.danger-btn:focus-visible,
+.primary-btn-enhanced:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   Loading and Disabled States
+   ============================================ */
+
+.primary-btn-enhanced:disabled,
+.secondary-btn:disabled,
+.danger-btn:disabled {
+    background: #9ca3af !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+    opacity: 0.6;
+}
+
+
+/* ============================================
+   增强整体响应式：处理极端小屏和溢出
+   ============================================ */
+
+/* 确保根容器在小屏上不溢出 */
+.app-container {
+    overflow: hidden; /* 新增：防止横向溢出 */
+}
+
+/* 侧边栏在超小屏自适应 */
+.sidebar {
+    min-width: 240px; /* 新增：最小宽度，防止挤压 */
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 100%; /* 修改：全宽，转为顶部导航式（需配合JS，但这里用CSS模拟） */
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .run-tabs-container {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .run-tab {
+        min-width: 120px;
+        margin: 0 8px;
+    }
+
+    .app-container {
+        flex-direction: column; /* 新增：在超小屏转为垂直布局 */
+    }
+}
+
+/* 内容区增强滚动和自适应 */
+.content {
+    overflow: auto; /* 已存在，但确认 */
+    -webkit-overflow-scrolling: touch; /* 新增：iOS平滑滚动 */
+}
+
+.left-col, .right-panels {
+    min-height: unset; /* 修改：允许内容决定高度 */
+    overflow-y: auto; /* 已存在 */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 地图完全自适应，防止裁切 */
+.map-panel {
+    min-height: 300px; /* 新增：最小高度，防止小屏塌陷 */
+    position: relative; /* 新增：便于加载覆盖 */
+}
+
+/* Polygon面板自适应 */
+.polygon-panel {
+    overflow-y: auto; /* 新增：如果内容长，允许滚动 */
+    max-height: 400px; /* 新增：限制最大高，防止霸占屏幕 */
+}
+
+.poly-attr-form {
+    overflow-y: auto; /* 新增：表单长时滚动 */
+}
+
+/* 参数卡片增强：小屏输入防键盘遮挡 */
+.param-card-enhanced {
+    overflow-y: auto; /* 新增 */
+}
+
+@media (max-width: 768px) {
+    .form-grid-enhanced {
+        grid-template-columns: 1fr; /* 已存在，但确认 */
+    }
+
+    .primary-btn-enhanced {
+        position: sticky; /* 新增：按钮粘性底部，防键盘遮挡 */
+        bottom: 20px;
+        width: calc(100% - 40px);
+        margin: 20px auto 0;
+    }
+}
+
+/* 车辆信息表格：小屏横向滚动 */
+.vehicle-info-table {
+    overflow-x: auto; /* 新增：横向溢出时滚动 */
+    display: block; /* 新增：转为块级，便于滚动 */
+    white-space: nowrap; /* 新增：防止换行 */
+}
+
+.vehicle-info-card {
+    overflow-x: auto; /* 新增：卡片整体支持横滚 */
+}
+
+/* 图表演示：确保小屏高度自适应 */
+.mini-graph {
+    height: auto !important; /* 修改：自动高度 */
+    min-height: 200px;
+}
+
+/* 通用：防止任何元素遮挡 */
+* {
+    box-sizing: border-box; /* 已隐式使用，但确认 */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* 新增：全局防止溢出 */
+}
+
+.bus-info-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bus-info-header .bus-select {
+    min-width: 220px;
+    margin-left: auto; /* 右侧对齐 */
+}
+
+@media (max-width: 768px) {
+    .bus-info-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bus-info-header .bus-select {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* ============================================
+   Polygon Info Panel Styles (Updated)
+   ============================================ */
+
+.polygon-info-panel {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: none; /* 默认隐藏，在结果页面显示 */
+    margin-top: 0; /* 确保与上方地图有合适间距 */
+}
+
+.polygon-info-panel:hover {
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.polygon-info-title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    padding: 20px 24px 16px 24px;
+    margin: 0 !important;
+    border-bottom: 1px solid #e2e8f0;
+    background: rgba(240, 246, 252, 0.5);
+}
+
+.polygon-info-content {
+    padding: 20px 24px;
+    font-size: 14px !important;
+    color: #64748b !important;
+    min-height: 60px;
+}
+
+/* 当没有选中多边形时的提示样式 */
+.polygon-info-content:not(:has(.polygon-result-header)) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-style: italic;
+    color: #94a3b8 !important;
+    background: rgba(248, 250, 252, 0.5);
+    border-radius: 8px;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+/* Polygon Results Styling (保持不变) */
+.polygon-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.zone-name {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin: 0 !important;
+}
+
+.zone-id {
+    font-size: 12px !important;
+    color: #64748b !important;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.polygon-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+    margin-top: 8px;
+}
+
+.metric-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.metric-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.metric-label {
+    font-size: 11px !important;
+    color: #64748b !important;
+    font-weight: 500 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.metric-value {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+}
+
+.metric-value.primary {
+    color: #3b82f6 !important;
+}
+
+.metric-value.success {
+    color: #10b981 !important;
+}
+
+.metric-value.info {
+    color: #06b6d4 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+/* Modal Split Section (保持不变) */
+.modal-split-section {
+    margin-top: 16px;
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.section-subtitle {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+.modal-split-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-label {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #475569 !important;
+    min-width: 80px;
+    text-align: right;
+}
+
+.modal-progress {
+    flex: 1;
+    height: 20px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    position: relative;
+}
+
+.modal-fill.private {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.modal-fill.transit {
+    background: linear-gradient(90deg, #f97316, #ea580c);
+}
+
+.modal-fill.para {
+    background: linear-gradient(90deg, #eab308, #ca8a04);
+}
+
+.modal-fill.walk {
+    background: linear-gradient(90deg, #06b6d4, #0891b2);
+}
+
+.modal-percent {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.polygon-footer {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.footer-label {
+    font-size: 12px !important;
+    color: #64748b !important;
+    font-weight: 500 !important;
+}
+
+.footer-value {
+    font-size: 14px !important;
+    color: #334155 !important;
+    font-weight: 600 !important;
+}
+
+/* 确保地图面板和多边形信息面板之间有合适的间距 */
+.left-col .map-panel {
+    margin-bottom: 0; /* 移除默认的bottom margin */
+}
+
+.left-col .polygon-info-panel {
+    margin-top: 20px; /* 与地图面板保持间距 */
+}
+
+/* Responsive adjustments for polygon info */
+@media (max-width: 768px) {
+    .polygon-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .polygon-result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .modal-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .modal-label {
+        text-align: left;
+        min-width: unset;
+    }
+
+    .polygon-info-title {
+        font-size: 16px !important;
+        padding: 16px 20px 12px 20px;
+    }
+
+    .polygon-info-content {
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .polygon-metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .polygon-info-title {
+        font-size: 14px !important;
+        padding: 12px 16px 10px 16px;
+    }
+
+    .polygon-info-content {
+        padding: 12px 16px;
+    }
+}
+
+
+.advanced-config-section {
+    margin-top: 24px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.advanced-toggle {
+    padding: 12px 16px;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.advanced-toggle:hover {
+    background-color: #eeeeee;
+}
+
+.advanced-toggle-text {
+    font-weight: 500;
+    color: #333;
+}
+
+.advanced-arrow {
+    font-size: 12px;
+    color: #666;
+    transition: transform 0.2s ease;
+}
+
+.advanced-content {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.advanced-content.collapsed {
+    max-height: 0;
+    padding: 0 16px;
+}
+
+.advanced-content.expanded {
+    max-height: 200px;
+    padding: 16px;
+}
+
+.form-grid-enhanced.three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .form-grid-enhanced.three-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.chart-container,
+.charts-row {
+    width: 100%;
+    min-height: 0;
+}
+
+.charts-row > div[id*="timeseries"],
+.charts-row > div[id*="chart"] {
+    height: auto !important;
+    min-height: 250px;
+    max-height: 400px;
+}
+
+.community-card {
+    height: auto !important;
+    min-height: unset !important;
+}
+
+.community-card .charts-row {
+    min-height: unset !important;
+    height: auto !important;
+    margin-top: 0;
+}
+
+/* 确保 Graph 组件也是自适应 */
+.community-card .charts-row > div {
+    height: auto !important;
+}
+
+
+.password-error-message {
+    padding: 8px 12px;
+    border-radius: 4px;
+    background-color: #fee2e2;
+    border-left: 3px solid #ef4444;
+}

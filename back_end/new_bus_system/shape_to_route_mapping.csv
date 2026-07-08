@@ -1,0 +1,47 @@
+route_id,direction,shape_id,avg_stop_to_shape_dist_m,n_stops
+1,Direction: 18th Ave And 19th St Bessemer Pipe Shop‎→Central Station (54 stops),13960_shp,6.7,54
+1,Direction: 5th Ave & 18th St- Bessemer‎→Central Station (53 stops),13967_shp,6.56,53
+1,Direction: Amazon Powder Plant Road‎→Central Station (60 stops),13966_shp,6.23,60
+1,Direction: Central Station‎→Amazon Powder Plant Road (69 stops),13961_shp,8.04,69
+1,Direction: Central Station‎→Walmart - Bessemer (69 stops),13964_shp,27.13,69
+1,Direction: Walmart - Bessemer‎→Central Station (65 stops),13963_shp,6.69,65
+3,Direction: Central Station‎→Wildwood Walmart (60 stops),13988_shp,7.76,60
+3,Direction: Wildwood Walmart‎→Central Station (48 stops),13989_shp,7.82,48
+5,Direction: 7th Ave And Erie St‎→Central Station (32 stops),14005_shp,8.18,32
+5,Direction: Ave E And 34th St (Ib)‎→Central Station (29 stops),14007_shp,8.91,29
+5,Direction: Central Station‎→7th Ave And Erie St (35 stops),14004_shp,6.72,35
+5,Direction: Central Station‎→Ave E And 34th St (Ib) (19 stops),14006_shp,7.82,20
+6,Direction: Central Station→Ensley Ave F & 18th St (52 stops),14009_shp,7.66,52
+6,Direction: Ensley Ave F & 18th St‎→Central Station (54 stops),14010_shp,6.92,54
+7,Direction: Crossplex Transit Center→Dollar Tree Aronov Ave (22 stops),14012_shp,6.71,22
+7,Direction: Dollar Tree Aronov Ave→Crossplex Transit Center (27 stops),14013_shp,5.82,27
+14,Direction: Central Station→Columbiana Rd And Greensprings Hwy (37 stops),13972_shp,8.7,37
+14,Direction: Columbiana Rd And Greensprings Hwy→Central Station (40 stops),13973_shp,6.63,40
+17,Direction: Eastwood Walmart→Woodlawn Transit Center (19 stops),13974_shp,5.57,19
+17,Direction: Woodlawn Transit Center→Eastwood Walmart (23 stops),13975_shp,5.74,23
+22,Direction: 43rd St & 43rd Place→Central Station (42 stops),13979_shp,7.31,39
+22,Direction: Central Station→43rd St & 43rd Place (40 stops),13978_shp,7.3,40
+22,Direction: Central Station→Tarrant City Shopping Center (58 stops),13980_shp,6.96,55
+22,Direction: Tarrant City Shopping Center→Central Station (44 stops),13981_shp,7.14,42
+23,Direction: 30th Avenue & 27th St→Central Station (63 stops),13982_shp,6.82,63
+23,Direction: Central Station→30th Avenue & 27th St (18 stops),13983_shp,10.28,18
+25,Direction: Central Station→Jefferson State College (77 stops),13984_shp,8.38,77
+25,Direction: Jefferson State College→Central Station (71 stops),13985_shp,7.35,71
+31,Direction: Central Station→Galleria (32 stops),13992_shp,8.03,32
+31,Direction: Central Station→Hwy 31 And Old Columbiana Rd (Hoover Vil (29 stops),13993_shp,8.18,29
+31,Direction: Galleria→Central Station (30 stops),13991_shp,8.34,30
+31,Direction: Hwy 31 And Old Columbiana Rd (Hoover Vil→Central Station (25 stops),13994_shp,8.39,25
+40,Direction: 30th St N And 41st Ct N→Central Station (42 stops),13995_shp,6.86,42
+40,Direction: Central Station→30th St N And 41st Ct N (49 stops),13996_shp,7.56,49
+45,Direction: 1st Ave & 19th St Bessemer→Central Station (52 stops),13998_shp,9.86,52
+45,Direction: 4th Ave & 18th St Bessemer→4th Ave N And 10th St (26 stops),14001_shp,5.15,26
+45,Direction: 4th Ave N And 10th St→Central Station (58 stops),13997_shp,9.55,58
+45,Direction: Central Station→4th Ave N And 10th St (74 stops),14000_shp,7.94,74
+48,Direction: Electra & Goldenpines→Goldwire St SW & 6th Ave SW (23 stops),14002_shp,6.13,23
+48,Direction: Goldwire St SW & 6th Ave SW→Electra & Goldenpines (21 stops),14003_shp,4.67,21
+90,Direction: 29th Ave S And 18th St S→Bjcc Sheraton Hotel Uptown District (24 stops),14016_shp,7.46,24
+90,Direction: Bjcc Sheraton Hotel Uptown District→29th Ave S And 18th St S (26 stops),14017_shp,7.14,26
+100,Direction: Crossplex Transit Center‎→Woodlawn Transit Center (18 stops),13970_shp,8.24,18
+100,Direction: Woodlawn Transit Center‎→Crossplex Transit Center (18 stops),13969_shp,9.61,18
+280,Direction: Central Station→Hwy 280 & Super Walmart (29 stops),13986_shp,9.6,29
+280,Direction: Hwy 280 & Super Walmart→Central Station (27 stops),13987_shp,8.96,27

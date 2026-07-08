@@ -1,0 +1,116 @@
+<!-- templates/index.html - Frontend HTML with JS -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Simulation Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background-color: #1a1a2e; color: white; }
+        #container { display: flex; height: 100vh; }
+        #sidebar { width: 200px; background-color: #0f0f1a; padding: 10px; }
+        #main { flex: 1; display: flex; flex-direction: column; }
+        #header { background-color: #0f0f1a; padding: 10px; text-align: center; }
+        #content { display: flex; height: 100%; }
+        #map { width: 100%; height: 100%; }
+        #inputs { position: absolute; top: 60px; left: 220px; z-index: 1000; background: rgba(0,0,0,0.7); padding: 10px; }
+        input { margin: 5px; padding: 5px; background-color: #2a2a3e; color: white; border: 1px solid #ccc; }
+        button { padding: 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="sidebar">
+            <h3>Menu</h3>
+            <ul>
+                <li>Simulation View</li>
+                <!-- Add more as needed -->
+            </ul>
+        </div>
+        <div id="main">
+            <div id="header">
+                <h2>Vehicle Trajectory Simulation</h2>
+            </div>
+            <div id="content">
+                <div id="map"></div>
+            </div>
+        </div>
+    </div>
+    <div id="inputs">
+        <h3>Simulation Parameters</h3>
+        <input type="number" id="num_cars" min="5" max="10" value="5" placeholder="Number of cars (5-10)">
+        <button onclick="startSimulation()">Start Simulation</button>
+    </div>
+
+    <script>
+        // Initialize Map
+        var map = L.map('map').setView([35.6895, 139.6917], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        var carMarkers = [];
+        var trajectories = [];
+        var animationInterval;
+
+        function startSimulation() {
+            var numCars = parseInt(document.getElementById('num_cars').value);
+            if (numCars < 5 || numCars > 10) {
+                alert('Number of cars must be between 5 and 10');
+                return;
+            }
+
+            fetch('/run_simulation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ num_cars: numCars })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+                trajectories = data.trajectories;
+                animateTrajectories();
+            });
+        }
+
+        function animateTrajectories() {
+            // Clear existing markers and stop any animation
+            carMarkers.forEach(marker => map.removeLayer(marker));
+            carMarkers = [];
+            clearInterval(animationInterval);
+
+            // Create markers for each car
+            trajectories.forEach(trajectory => {
+                var marker = L.marker(trajectory[0], {
+                    icon: L.divIcon({ className: 'car-icon', html: '<div style="background:red;width:10px;height:10px;border-radius:50%;"></div>' })
+                }).addTo(map);
+                carMarkers.push({ marker: marker, path: trajectory, index: 0 });
+            });
+
+            // Start animation
+            animationInterval = setInterval(() => {
+                let allFinished = true;
+                carMarkers.forEach(car => {
+                    if (car.index < car.path.length - 1) {
+                        car.index++;
+                        car.marker.setLatLng(car.path[car.index]);
+                        allFinished = false;
+                    }
+                });
+                if (allFinished) {
+                    clearInterval(animationInterval);
+                }
+            }, 500);  // Move every 500ms for simplicity
+
+            // Zoom to the first trajectory
+            if (trajectories.length > 0) {
+                map.flyTo(trajectories[0][0], 15);
+            }
+        }
+    </script>
+</body>
+</html>

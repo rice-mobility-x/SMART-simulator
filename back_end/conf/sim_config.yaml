@@ -1,0 +1,67 @@
+### SIM CONFIG
+process_num: 20
+network_file: map_data/400k_random_rank20_metis_init.txt
+
+vehicle_log_file: 'output/vehicle_log.csv'
+trip_log_file: 'output/trip_log.csv'
+
+stop.at: 3600
+
+runner_path: ../front_end/runs/run-20260529-004358
+from_front: 1
+
+walking_op_frq: 30
+drt_dispatch_op_frq: 30
+dynamic_graph_frq: 60
+
+### SCENARIO CONFIG
+number_of_near_bus_stop: 5
+
+base_fare_usd: 1.50
+transfer_fee_usd: 0.25
+fare_cap_usd: 2
+
+headway_min_urban_peak: 15
+headway_min_urban_offpeak: 30
+headway_min_suburban_peak: 30
+headway_min_suburban_offpeak: 60
+
+avg_speed_kmh_urban: 22
+avg_speed_kmh_suburban: 25
+
+circuity_factor_urban: 1.35
+circuity_factor_suburban: 1.45
+
+dwell_penalty_min_per_km_urban: 0.7
+dwell_penalty_min_per_km_suburban: 0.5
+
+walk_min_urban: 8
+walk_min_suburban: 10
+
+transfer_penalty_min: 6
+max_transfer_num: 1
+
+walk_speed: 3
+car_speed: 45
+transit_speed: 30
+
+maximum_waiting_time: 600
+
+boarding_time_unit: 5
+boarding_time_base: 10
+walk_threshold: 45
+
+feeder_capacity: 5
+transit_capacity: 30
+
+congestion_density: 25
+speed_adjust_alpha: 0.005
+speed_adjust_beta: 12
+
+
+### DISPATCHER POLICY
+dispatch_policy: 'local_greedy'
+
+
+### OPERATING ZONE
+vehicles_num: 100
